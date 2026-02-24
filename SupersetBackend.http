@@ -1,0 +1,6 @@
+@SupersetBackend_HostAddress = http://localhost:5124
+
+GET {{SupersetBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
