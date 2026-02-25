@@ -14,15 +14,9 @@ namespace SupersetBackend.Services
         private const string USERNAME = "admin";
         private const string PASSWORD = "rbh";
 
-        public SupersetService()
+        public SupersetService(HttpClient http)
         {
-            var handler = new HttpClientHandler
-            {
-                CookieContainer = new CookieContainer(),
-                UseCookies = true
-            };
-
-            _http = new HttpClient(handler);
+            _http = http;
         }
 
         public async Task<dynamic> GetLoginData()
@@ -110,49 +104,49 @@ namespace SupersetBackend.Services
             return guestData.token;
         }
 
-        public async Task<dynamic> GetMyDetailsFromSuperset()
-        {
-            dynamic loginData = await GetLoginData();
+        // public async Task<dynamic> GetMyDetailsFromSuperset()
+        // {
+        //     dynamic loginData = await GetLoginData();
 
-            if (loginData?.access_token == null)
-                throw new Exception("Login failed");
+        //     if (loginData?.access_token == null)
+        //         throw new Exception("Login failed");
 
-            Console.WriteLine("-------login data:" + loginData);
+        //     Console.WriteLine("-------login data:" + loginData);
 
-            string accessToken = loginData.access_token;
-            string csrfToken = await GetCSRFToken(accessToken);
+        //     string accessToken = loginData.access_token;
+        //     string csrfToken = await GetCSRFToken(accessToken);
 
-            var request = new HttpRequestMessage(
-                HttpMethod.Get,
-                $"{SUPERSET_URL}/api/v1/me"
-            );
+        //     var request = new HttpRequestMessage(
+        //         HttpMethod.Get,
+        //         $"{SUPERSET_URL}/api/v1/me"
+        //     );
 
-            Console.WriteLine("access token : "+ accessToken);
-            Console.WriteLine("csrf token: "+ csrfToken);
+        //     Console.WriteLine("access token : "+ accessToken);
+        //     Console.WriteLine("csrf token: "+ csrfToken);
 
-            request.Headers.Authorization =
-                new AuthenticationHeaderValue("Bearer", accessToken);
+        //     request.Headers.Authorization =
+        //         new AuthenticationHeaderValue("Bearer", accessToken);
 
-            request.Headers.Add("X-CSRFToken", csrfToken);
+        //     request.Headers.Add("X-CSRFToken", csrfToken);
 
-            Console.WriteLine("----------request url with headers: " + request);
+        //     Console.WriteLine("----------request url with headers: " + request);
 
 
-            var response = await _http.SendAsync(request);
-            Console.WriteLine("----------response: " + response);
-            var json = await response.Content.ReadAsStringAsync();
+        //     var response = await _http.SendAsync(request);
+        //     Console.WriteLine("----------response: " + response);
+        //     var json = await response.Content.ReadAsStringAsync();
 
-            Console.WriteLine("----------json" + json);
+        //     Console.WriteLine("----------json" + json);
 
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new Exception($"Dashboard fetch failed: {json}");
-            }
+        //     if (!response.IsSuccessStatusCode)
+        //     {
+        //         throw new Exception($"Dashboard fetch failed: {json}");
+        //     }
 
-            dynamic dashboardData = JsonConvert.DeserializeObject(json);
+        //     dynamic dashboardData = JsonConvert.DeserializeObject(json);
 
-            return dashboardData;
-        }
+        //     return dashboardData;
+        // }
 
         // public async void CreateDatasetInSuperset()
         // {
@@ -188,6 +182,7 @@ namespace SupersetBackend.Services
             );
 
             Console.WriteLine("----------request url: " + request);
+            string guestToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXJuYW1lIjoiYWRtaW4ifSwicmVzb3VyY2VzIjpbeyJ0eXBlIjoiZGFzaGJvYXJkIiwiaWQiOiI1MzNiOGI3OC05NWJlLTRhNWUtOGU1Ni1jNTNhZDg2M2UzZDQifV0sInJsc19ydWxlcyI6W10sImlhdCI6MTc3MTkzNTE2OC4yOTQ4MDIyLCJleHAiOjE3NzE5MzU0NjguMjk0ODAyMiwiYXVkIjoiaHR0cDovLzAuMC4wLjA6ODA4MC8iLCJ0eXBlIjoiZ3Vlc3QifQ.OsU-flbvMPVouCgjHzWrTx9pI5jeLKQQtU56MWVYuk4";
 
             request.Headers.Authorization =
                 new AuthenticationHeaderValue("Bearer", accessToken);

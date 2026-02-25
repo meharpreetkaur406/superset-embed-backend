@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
-builder.Services.AddSingleton<SupersetService>();
+builder.Services.AddHttpClient<SupersetService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular",

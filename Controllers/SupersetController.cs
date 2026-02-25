@@ -27,13 +27,13 @@ public class SupersetController : ControllerBase
         return Ok(new {embeddedId});
     }
 
-    [HttpGet("me")]
-    public async Task<IActionResult> GetMyDetails()
-    {
-        Console.WriteLine("------------inside the get details controller function");
-        var mydetails = await _service.GetMyDetailsFromSuperset();
-        return Ok(new {mydetails});
-    }
+    // [HttpGet("me")]
+    // public async Task<IActionResult> GetMyDetails()
+    // {
+    //     Console.WriteLine("------------inside the get details controller function");
+    //     var mydetails = await _service.GetMyDetailsFromSuperset();
+    //     return Ok(new {mydetails});
+    // }
 
     // [HttpPost("create-dataset")]
     // public async Task<IActionResult> CreateDataset()
